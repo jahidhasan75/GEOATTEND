@@ -1,0 +1,31 @@
+.duplicate-layout::before{top:auto;bottom:-200px;left:-180px;transform:rotate(30deg);}
+.duplicate-layout::after{background:#fff0dd;bottom:-195px;right:-180px;}
+.duplicate-layout .student-focus-content{padding-top:clamp(30px,6vh,65px);padding-bottom:clamp(65px,10vh,105px);}
+.duplicate-layout .student-focus-header{min-height:72px;}
+.duplicate-layout .student-focus-profile .profile-avatar{width:42px;height:42px;font-size:20px;}
+.duplicate-celebration{width:clamp(210px,48vw,273px);height:clamp(129px,32vw,175px);margin-bottom:23px;}
+.duplicate-halo{display:grid;place-items:center;width:clamp(94px,25vw,122px);aspect-ratio:1;border-radius:50%;background:#ffe9cf;box-shadow:0 0 0 17px #fbf5eb;}
+.duplicate-icon{display:grid;place-items:center;width:55%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#ffa524,#fb8b11);color:white;font-family:Arial,sans-serif;font-size:clamp(34px,9vw,49px);font-weight:800;line-height:1;}
+.duplicate-celebration .success-rays span{width:10%;height:6px;}
+.duplicate-celebration .success-rays span:nth-child(3),.duplicate-celebration .success-rays span:nth-child(6),.duplicate-celebration .success-rays span:nth-child(7){background:#ff9c21;}
+.duplicate-celebration .success-rays span:nth-child(4),.duplicate-celebration .success-rays span:nth-child(8){background:#149fcd;}
+.attendance-duplicate h1{font-size:clamp(26px,6.7vw,39px);letter-spacing:-.8px;}
+.attendance-duplicate .success-subtitle{max-width:510px;margin:15px auto 28px;}
+.duplicate-record{gap:17px;background:#e9f3fc;}
+.duplicate-record .success-record-main{margin-bottom:3px;}
+.duplicate-record .success-record-date{font-weight:550;align-items:flex-start;line-height:1.4;}
+.duplicate-notice{display:flex;align-items:center;gap:14px;border-radius:18px;background:#fff6eb;text-align:left;margin-top:24px;padding:17px 20px;color:#394b62;}
+.duplicate-notice svg{flex-shrink:0;color:#f58a16;}
+.duplicate-notice p{margin:0;font-size:clamp(15px,4.2vw,20px);font-weight:550;line-height:1.45;}
+.duplicate-actions{margin-top:32px;gap:19px;}
+.duplicate-back.dash-button{min-height:60px;border:2px solid #0878d1;font-size:clamp(18px,4.9vw,23px);border-radius:16px;color:#0870c4;background:transparent;}
+.duplicate-back.dash-button:hover{background:#eaf2fc;}
+@media(max-width:460px){
+  .duplicate-layout .student-focus-header{padding:11px 13px;gap:5px;}
+  .duplicate-layout .student-focus-brand{font-size:21px;}
+  .duplicate-layout .student-focus-profile{gap:6px;}
+  .duplicate-layout .student-focus-profile .profile-avatar{width:35px;height:35px;font-size:17px;}
+  .duplicate-layout .student-focus-profile .preview-tag{padding:4px 6px;font-size:10px;}
+  .duplicate-layout .focus-menu summary{width:36px;height:40px;}
+}
+@media(max-width:385px){.duplicate-layout .student-focus-profile .profile-avatar{display:none;}}

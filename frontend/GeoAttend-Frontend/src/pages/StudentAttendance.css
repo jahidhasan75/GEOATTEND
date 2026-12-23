@@ -1,0 +1,60 @@
+.student-attendance-page .student-welcome{margin-bottom:25px;}
+.student-attendance-stats{margin-bottom:27px;}
+.student-attendance-stats .student-stat{min-height:114px;gap:16px;padding:20px;}
+.student-attendance-stats .student-stat h3{font-size:clamp(14px,1.25vw,19px);margin:0 0 7px;overflow-wrap:anywhere;}
+.student-attendance-stats .student-stat>div{min-width:0;}
+.student-history-card.dash-card{padding:19px 14px 22px;}
+.student-history-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 10px 19px;}
+.student-history-heading h2{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.6px;}
+.student-history-search{display:flex;align-items:center;gap:13px;border:1px solid #b4c4d6;border-radius:10px;min-height:46px;padding:0 15px;width:min(42%,440px);color:#354863;}
+.student-history-search:focus-within{border-color:#0878d1;box-shadow:0 0 0 3px #e0efff;}
+.student-history-search svg{flex-shrink:0;}
+.student-history-search input{width:100%;min-width:0;border:0;background:transparent;outline:none;padding:11px 0;color:#0b2547;font:inherit;}
+.student-history-search input:focus-visible{outline:none;}
+.history-refresh{color:#475569;font-size:13px;margin:0 10px 12px;}
+.student-history-table-wrap{overflow-x:auto;}
+.student-history-table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;min-width:690px;}
+.student-history-table th{padding:14px 18px;color:#0b2547;background:#e4eefc;font-size:16px;font-weight:750;white-space:nowrap;}
+.student-history-table th:first-child{border-radius:10px 0 0 10px;}
+.student-history-table th:last-child{border-radius:0 10px 10px 0;}
+.student-history-table td{border-bottom:1px solid #dae3ef;padding:13px 18px;color:#182c47;font-size:16px;vertical-align:middle;}
+.student-history-table td:nth-child(3),.student-history-table td:nth-child(4){white-space:nowrap;}
+.student-history-table tr:hover td{background:#f7faff;}
+.history-subject{display:flex;align-items:center;gap:16px;min-width:170px;}
+.history-subject svg{color:#0878d1;flex-shrink:0;}
+.history-subject strong{font-weight:750;overflow-wrap:anywhere;}
+.history-present{display:inline-flex;align-items:center;white-space:nowrap;gap:7px;border-radius:24px;padding:7px 12px;background:#c9f8e2;color:#07692f;font-weight:700;font-size:14px;}
+.history-present>span{display:grid;place-items:center;background:#10bc79;color:white;width:19px;height:19px;border-radius:50%;}
+.student-history-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:25px 10px 0;}
+.student-history-footer p{margin:0;color:#334155;font-size:15px;}
+.student-history-pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.student-history-pagination button{display:grid;place-items:center;background:#fff;border:1px solid #cbd8e8;border-radius:9px;width:40px;height:40px;color:#0b2547;font-weight:650;}
+.student-history-pagination button:hover:not(:disabled){background:#e8f3ff;}
+.student-history-pagination button.selected{background:#0878d1;color:#fff;border-color:#0878d1;}
+.student-history-pagination button.selected:hover{background:#0665b4;}
+.student-history-pagination button:disabled{opacity:.45;cursor:default;}
+@media(max-width:1100px){.student-attendance-stats .student-stat{padding:16px;gap:10px;}.student-history-table td,.student-history-table th{padding-inline:12px;}}
+@media(max-width:760px){
+  .student-attendance-page .student-welcome{margin-bottom:19px;}
+  .student-attendance-stats .student-stat{min-height:90px;padding:15px;}
+  .student-history-card.dash-card{padding:17px 12px;}
+  .student-history-heading{flex-direction:column;align-items:stretch;gap:12px;margin:0 0 16px;}
+  .student-history-search{width:100%;}
+  .student-history-table{display:block;min-width:0;}
+  .student-history-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .student-history-table tbody{display:grid;gap:12px;}
+  .student-history-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px;border:1px solid #dae3ef;border-radius:12px;}
+  .student-history-table td{padding:0;border:0;font-size:14px;white-space:normal!important;overflow-wrap:anywhere;}
+  .student-history-table td:first-child{grid-column:1/-1;}
+  .student-history-table td:nth-child(2)::before,.student-history-table td:nth-child(3)::before,.student-history-table td:nth-child(4)::before{display:block;color:#64748b;font-size:12px;margin-bottom:4px;}
+  .student-history-table td:nth-child(2)::before{content:"Teacher";}
+  .student-history-table td:nth-child(3)::before{content:"Date";}
+  .student-history-table td:nth-child(4)::before{content:"Marked At";}
+  .student-history-table td:nth-child(5){align-self:end;justify-self:end;}
+  .history-subject{min-width:0;gap:10px;font-size:16px;}
+  .history-subject svg{width:22px;}
+  .student-history-table tr:hover td{background:transparent;}
+  .student-history-empty td{grid-column:1/-1;}
+  .student-history-footer{margin:19px 0 0;flex-wrap:wrap;justify-content:center;text-align:center;}
+  .student-history-pagination button{width:36px;height:36px;}
+}

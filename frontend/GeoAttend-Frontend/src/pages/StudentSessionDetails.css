@@ -1,0 +1,36 @@
+.student-details-back{font-size:17px;margin:8px 0 0;}
+.student-details-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.08fr);gap:16px;align-items:stretch;}
+.student-details-main{padding:27px 23px;display:flex;flex-direction:column;}
+.student-details-title{display:flex;align-items:center;gap:18px;margin-bottom:17px;}
+.details-session-icon{width:86px;height:86px;background:#e1f2ff;color:#0878d1;display:grid;place-items:center;border-radius:21px;flex-shrink:0;}
+.student-details-title>div{min-width:0;}
+.student-details-title h2{font-size:clamp(23px,2.7vw,34px);margin:0 0 10px;line-height:1.18;overflow-wrap:anywhere;}
+.student-details-title .dash-status{font-size:15px;padding:8px 18px;}
+.details-metadata{display:flex;flex-direction:column;}
+.details-metadata>div{display:flex;align-items:center;gap:19px;padding:15px 9px;border-bottom:1px solid #e1e8f2;font-size:19px;font-weight:600;}
+.details-metadata>div:last-child{border:0;}
+.details-metadata svg{flex-shrink:0;}
+.details-attendance-status{margin:18px 0 26px;border-radius:15px;background:#fff5e9;display:flex;align-items:center;gap:15px;padding:16px;}
+.details-status-icon{display:grid;place-items:center;width:59px;height:59px;background:#ffead4;color:#f38a18;border-radius:50%;flex-shrink:0;}
+.details-attendance-status>div{display:flex;flex-direction:column;gap:7px;}
+.details-attendance-status>div>span{font-size:16px;font-weight:600;}
+.details-attendance-status strong{background:#ffead4;color:#b95c07;padding:6px 14px;border-radius:25px;align-self:flex-start;font-size:17px;}
+.details-attendance-status.marked{background:#e4faf0;}
+.details-attendance-status.marked strong,.details-attendance-status.marked .details-status-icon{background:#d1f8e5;color:#087b47;}
+.details-attendance-status.unknown{background:#edf3fa;}
+.details-attendance-status.unknown strong,.details-attendance-status.unknown .details-status-icon{background:#dbe9f7;color:#475569;}
+.student-details-actions{display:flex;flex-direction:column;gap:14px;margin-top:auto;}
+.student-details-actions .dash-button{font-size:20px;min-height:58px;}
+.student-details-actions .dash-button:not(.blue){border-color:#0878d1;color:#0b2547;}
+.student-scan-guide{padding:15px;display:flex;flex-direction:column;gap:16px;}
+.scan-guide-illustration{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:15px;display:block;}
+.scan-guide-instructions{background:#e4f0fc;border-radius:14px;padding:21px 17px;flex:1;}
+.scan-guide-instructions h2{display:flex;align-items:center;gap:12px;font-size:clamp(18px,2vw,25px);line-height:1.25;margin:0 0 15px;}
+.scan-guide-instructions h2>span{width:34px;height:34px;border-radius:50%;background:#0878d1;color:white;display:grid;place-items:center;flex-shrink:0;}
+.scan-guide-instructions ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;}
+.scan-guide-instructions li{display:flex;align-items:center;gap:13px;}
+.scan-guide-instructions li>span{width:32px;height:32px;border-radius:50%;background:#c8e4ff;color:#0878d1;display:grid;place-items:center;font-size:18px;font-weight:800;flex-shrink:0;}
+.scan-guide-instructions li p{margin:0;font-size:17px;line-height:1.45;}
+@media(max-width:1250px){.student-details-main{padding:21px 17px;}.details-session-icon{width:69px;height:69px;}.details-session-icon svg{width:36px;}.details-metadata>div{font-size:16px;}.student-details-title{gap:13px;}.scan-guide-instructions li p{font-size:15px;}}
+@media(max-width:1050px){.student-details-grid{grid-template-columns:1fr;}.scan-guide-illustration{max-height:350px;object-fit:cover;}.student-details-main{padding:22px;}}
+@media(max-width:760px){.student-details-back{font-size:14px;}.student-details-grid{gap:13px;}.student-details-main{padding:17px;}.student-details-title h2{font-size:24px;}.details-session-icon{width:62px;height:62px;}.student-details-actions .dash-button{font-size:17px;min-height:52px;}.student-scan-guide{padding:12px;}.scan-guide-instructions{padding:15px;}.scan-guide-instructions h2{font-size:18px;}.scan-guide-instructions li p{font-size:15px;}}

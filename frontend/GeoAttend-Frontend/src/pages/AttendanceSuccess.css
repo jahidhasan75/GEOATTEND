@@ -1,0 +1,61 @@
+.student-focus-layout.success-layout {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(140deg,#fff,#f8fafc);
+}
+.success-layout::before,.success-layout::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  width:clamp(310px,65vw,680px);
+  height:clamp(260px,35vw,480px);
+  border-radius:50%;
+  background:#e5f0fc;
+}
+.success-layout::before{top:-115px;left:-190px;transform:rotate(-27deg);}
+.success-layout::after{bottom:-175px;right:-155px;transform:rotate(-35deg);}
+.success-layout .student-focus-header{position:relative;z-index:2;min-height:80px;}
+.success-layout .student-focus-content{width:100%;max-width:650px;flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(38px,8vh,90px) 20px clamp(65px,12vh,130px);}
+.attendance-success{width:100%;text-align:center;}
+.success-celebration{position:relative;width:clamp(244px,65vw,320px);height:clamp(150px,38vw,200px);margin:0 auto 27px;display:grid;place-items:center;}
+.success-check{position:relative;width:clamp(122px,32vw,165px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#21dc82,#06bd64);color:#fff;box-shadow:0 0 0 14px #ddffeb,0 0 24px 23px #b8f8d57a;}
+.success-check svg{width:57%;height:57%;}
+.success-rays{position:absolute;inset:0;}
+.success-rays span{position:absolute;width:12%;height:7px;border-radius:20px;transform-origin:center;}
+.success-rays span:nth-child(1){left:8%;top:18%;background:#00a7dc;transform:rotate(43deg);}
+.success-rays span:nth-child(2){left:0;top:39%;background:#ff861a;transform:rotate(16deg);}
+.success-rays span:nth-child(3){left:0;top:64%;background:#ffb900;transform:rotate(-15deg);}
+.success-rays span:nth-child(4){left:8%;top:85%;background:#0bafb6;transform:rotate(-43deg);}
+.success-rays span:nth-child(5){right:8%;top:18%;background:#00a7dc;transform:rotate(-43deg);}
+.success-rays span:nth-child(6){right:0;top:39%;background:#ff861a;transform:rotate(-16deg);}
+.success-rays span:nth-child(7){right:0;top:64%;background:#ffb900;transform:rotate(15deg);}
+.success-rays span:nth-child(8){right:8%;top:85%;background:#0bafb6;transform:rotate(43deg);}
+.attendance-success h1{font-size:clamp(28px,7.1vw,43px);font-weight:850;letter-spacing:-.9px;line-height:1.12;margin:0 auto;max-width:560px;text-wrap:balance;color:#0b2547;outline:none;}
+.success-subtitle{margin:15px 0 34px;color:#516075;font-weight:550;font-size:clamp(17px,4.7vw,22px);line-height:1.45;}
+.success-record{background:#e7f0fc;border-radius:19px;text-align:left;padding:21px 18px;display:grid;gap:19px;}
+.success-record-main{display:flex;align-items:center;gap:13px;}
+.success-book-icon{display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:18px;background:#d1e7fa;color:#097ccf;}
+.success-record-name{flex:1;min-width:0;overflow-wrap:anywhere;}
+.success-record-name h2{font-weight:800;font-size:clamp(17px,4.9vw,24px);margin:0 0 4px;line-height:1.2;}
+.success-record-name p{font-size:clamp(15px,4.2vw,20px);font-weight:550;color:#4b586e;line-height:1.3;margin:0;}
+.success-present{font-size:clamp(13px,3.8vw,17px);font-weight:750;background:#b8f8d2;color:#006b32;padding:8px 14px;border-radius:24px;flex-shrink:0;}
+.success-record-date{display:flex;align-items:center;gap:13px;color:#394b62;font-weight:650;font-size:clamp(15px,4.1vw,20px);padding-left:4px;}
+.success-record-date svg{flex-shrink:0;}
+.success-actions{display:grid;gap:22px;margin-top:38px;}
+.success-home.dash-button{min-height:62px;border-radius:16px;font-size:clamp(18px,4.9vw,23px);background:linear-gradient(120deg,#087ed5,#0073c9);}
+.success-home.dash-button:hover{background:#0665b4;}
+.success-history{display:block;padding:6px;color:#0878d1;font-size:clamp(18px,4.9vw,22px);font-weight:750;text-decoration:none;line-height:1.4;}
+.success-history:hover{text-decoration:underline;}
+.success-actions a:focus-visible{outline:3px solid #1683d1;outline-offset:4px;}
+@media(max-width:360px){
+  .success-layout .student-focus-content{padding-inline:12px;}
+  .success-record{padding:16px 11px;}
+  .success-record-main{gap:9px;}
+  .success-book-icon{width:42px;height:42px;}
+  .success-present{padding:7px 9px;}
+}
+@media(min-width:600px){.success-record{padding:25px;}.success-subtitle{margin-bottom:40px;}}
