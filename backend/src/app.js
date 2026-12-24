@@ -3,6 +3,7 @@ const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
 const sessionRoutes = require("./routes/sessionRoutes");
+const attendanceRoutes = require("./routes/attendanceRoutes");
 
 const app = express();
 
@@ -13,7 +14,7 @@ app.use(
     })
 );
 
-// Parse JSON and form requests
+// JSON ও form request পড়া
 app.use(express.json({ limit: "10kb" }));
 app.use(
     express.urlencoded({
@@ -40,7 +41,7 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Authentication routes
+// Authentication APIs
 app.use(
     "/api/auth",
     (req, res, next) => {
@@ -50,10 +51,13 @@ app.use(
     authRoutes
 );
 
-// Teacher and student session routes
+// Teacher ও Student Session APIs
 app.use("/api/sessions", sessionRoutes);
 
-// Unknown route
+// Attendance APIs
+app.use("/api/attendance", attendanceRoutes);
+
+// অচেনা Route
 app.use((req, res) => {
     res.status(404).json({
         success: false,
