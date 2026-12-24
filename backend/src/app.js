@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
+const sessionRoutes = require("./routes/sessionRoutes");
 
 const app = express();
 
@@ -14,10 +15,12 @@ app.use(
 
 // Parse JSON and form requests
 app.use(express.json({ limit: "10kb" }));
-app.use(express.urlencoded({
-    extended: true,
-    limit: "10kb"
-}));
+app.use(
+    express.urlencoded({
+        extended: true,
+        limit: "10kb"
+    })
+);
 
 // Home
 app.get("/", (req, res) => {
@@ -38,10 +41,17 @@ app.get("/api/health", (req, res) => {
 });
 
 // Authentication routes
-app.use("/api/auth", (req, res, next) => {
-    res.set("Cache-Control", "no-store");
-    next();
-}, authRoutes);
+app.use(
+    "/api/auth",
+    (req, res, next) => {
+        res.set("Cache-Control", "no-store");
+        next();
+    },
+    authRoutes
+);
+
+// Teacher and student session routes
+app.use("/api/sessions", sessionRoutes);
 
 // Unknown route
 app.use((req, res) => {
