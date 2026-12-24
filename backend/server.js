@@ -7,7 +7,17 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
     try {
-        // Check database connection and users table
+        // Validate JWT configuration
+        if (
+            !process.env.JWT_SECRET ||
+            process.env.JWT_SECRET.length < 64
+        ) {
+            throw new Error(
+                "JWT_SECRET is missing or too short"
+            );
+        }
+
+        // Check database
         await db.query(
             "SELECT id, name, email, password_hash, role FROM users LIMIT 0"
         );
@@ -15,8 +25,8 @@ const startServer = async () => {
         console.log("================================");
         console.log("MySQL Database Connected Successfully");
         console.log(`Database: ${process.env.DB_NAME}`);
+        console.log("JWT Configuration Successful");
 
-        // Start Express server
         app.listen(PORT, "127.0.0.1", () => {
             console.log("GeoAttend Backend Server");
             console.log(`Server running on http://127.0.0.1:${PORT}`);
@@ -25,10 +35,11 @@ const startServer = async () => {
         });
 
     } catch (error) {
-        console.error("Database Connection Failed");
+        console.error("Server Startup Failed");
         console.error("Error:", error.message);
 
         await db.end();
+
         process.exitCode = 1;
     }
 };
