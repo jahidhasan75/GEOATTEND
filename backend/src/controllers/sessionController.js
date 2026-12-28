@@ -1,6 +1,11 @@
+
 const crypto = require("crypto");
 const QRCode = require("qrcode");
 const sessionModel = require("../models/sessionModel");
+
+const {
+    isValidLocation
+} = require("../utils/geofence");
 
 async function create(req, res, next) {
     try {
@@ -9,30 +14,63 @@ async function create(req, res, next) {
                 ? req.body.session_name.trim()
                 : "";
 
+        const {
+            latitude,
+            longitude,
+            accuracy
+        } = req.body;
+
+        const radiusMeters = 100;
+
         if (!sessionName || sessionName.length > 150) {
             return res.status(400).json({
                 success: false,
-                message: "Session name is required and must be 150 characters or fewer"
+                message: "Valid session name is required"
             });
         }
 
-        const qrToken = crypto.randomBytes(32).toString("hex");
+        if (!isValidLocation(latitude, longitude)) {
+            return res.status(400).json({
+                success: false,
+                message: "Valid teacher GPS location is required"
+            });
+        }
+
+        if (
+            !Number.isFinite(accuracy) ||
+            accuracy < 0 ||
+            accuracy > 50
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "GPS accuracy is too low. Please try again."
+            });
+        }
+
+        const qrToken = crypto
+            .randomBytes(32)
+            .toString("hex");
 
         const id = await sessionModel.createSession(
             req.user.id,
             sessionName,
-            qrToken
+            qrToken,
+            latitude,
+            longitude,
+            radiusMeters
         );
 
         return res.status(201).json({
             success: true,
-            message: "Session created",
+            message: "Session created successfully",
             session: {
                 id,
                 session_name: sessionName,
-                status: "active"
+                status: "active",
+                radius_meters: radiusMeters
             }
         });
+
     } catch (error) {
         next(error);
     }
@@ -40,8 +78,16 @@ async function create(req, res, next) {
 
 async function mine(req, res, next) {
     try {
-        const sessions = await sessionModel.listTeacherSessions(req.user.id);
-        return res.status(200).json({ success: true, sessions });
+        const sessions =
+            await sessionModel.listTeacherSessions(
+                req.user.id
+            );
+
+        return res.status(200).json({
+            success: true,
+            sessions
+        });
+
     } catch (error) {
         next(error);
     }
@@ -49,8 +95,14 @@ async function mine(req, res, next) {
 
 async function active(req, res, next) {
     try {
-        const sessions = await sessionModel.listActiveSessions();
-        return res.status(200).json({ success: true, sessions });
+        const sessions =
+            await sessionModel.listActiveSessions();
+
+        return res.status(200).json({
+            success: true,
+            sessions
+        });
+
     } catch (error) {
         next(error);
     }
@@ -67,9 +119,13 @@ async function qr(req, res, next) {
             });
         }
 
-        const session = await sessionModel.findSessionById(id);
+        const session =
+            await sessionModel.findSessionById(id);
 
-        if (!session || session.teacher_id !== req.user.id) {
+        if (
+            !session ||
+            String(session.teacher_id) !== String(req.user.id)
+        ) {
             return res.status(404).json({
                 success: false,
                 message: "Session not found"
@@ -83,16 +139,29 @@ async function qr(req, res, next) {
             });
         }
 
+        if (
+            session.latitude == null ||
+            session.longitude == null
+        ) {
+            return res.status(409).json({
+                success: false,
+                message: "This old session has no GPS location. Close it and create a new session."
+            });
+        }
+
         const qrPayload = JSON.stringify({
             type: "geoattend-session",
             token: session.qr_token
         });
 
-        const qrImage = await QRCode.toDataURL(qrPayload, {
-            errorCorrectionLevel: "M",
-            margin: 2,
-            width: 320
-        });
+        const qrImage = await QRCode.toDataURL(
+            qrPayload,
+            {
+                errorCorrectionLevel: "M",
+                margin: 4,
+                width: 600
+            }
+        );
 
         return res.status(200).json({
             success: true,
@@ -100,10 +169,12 @@ async function qr(req, res, next) {
                 id: session.id,
                 session_name: session.session_name,
                 status: session.status,
-                started_at: session.started_at
+                started_at: session.started_at,
+                radius_meters: session.radius_meters
             },
             qr_image: qrImage
         });
+
     } catch (error) {
         next(error);
     }
@@ -120,7 +191,11 @@ async function close(req, res, next) {
             });
         }
 
-        const changed = await sessionModel.closeSession(id, req.user.id);
+        const changed =
+            await sessionModel.closeSession(
+                id,
+                req.user.id
+            );
 
         if (!changed) {
             return res.status(404).json({
@@ -133,6 +208,7 @@ async function close(req, res, next) {
             success: true,
             message: "Session closed"
         });
+
     } catch (error) {
         next(error);
     }
@@ -152,7 +228,10 @@ async function verifyQr(req, res, next) {
             });
         }
 
-        const session = await sessionModel.findActiveSessionByToken(token);
+        const session =
+            await sessionModel.findActiveSessionByToken(
+                token
+            );
 
         if (!session) {
             return res.status(404).json({
@@ -161,7 +240,28 @@ async function verifyQr(req, res, next) {
             });
         }
 
-        return res.status(200).json({ success: true, session });
+        if (
+            session.latitude == null ||
+            session.longitude == null
+        ) {
+            return res.status(409).json({
+                success: false,
+                message: "Session GPS location is unavailable"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            session: {
+                id: session.id,
+                session_name: session.session_name,
+                started_at: session.started_at,
+                teacher_name: session.teacher_name,
+                status: session.status,
+                radius_meters: session.radius_meters
+            }
+        });
+
     } catch (error) {
         next(error);
     }
