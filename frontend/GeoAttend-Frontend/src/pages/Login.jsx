@@ -3,6 +3,7 @@ import { GraduationCap, UserRound, Mail, LockKeyhole, Eye, EyeOff } from 'lucide
 import { login } from '../services/auth.js'
 import campus from '../assets/campus.webp'
 import './Login.css'
+import RegisterForm from './RegisterForm.jsx'
 
 export default function Login({ onLogin }) {
   const [role, setRole] = useState('teacher')
@@ -11,6 +12,8 @@ export default function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [registerRole, setRegisterRole] = useState(null)
+  const [notice, setNotice] = useState('')
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -45,11 +48,23 @@ export default function Login({ onLogin }) {
 
       <section className="auth-panel" aria-labelledby="login-title">
         <div className="auth-content">
+          {/* GEOATTEND_REGISTER_V1 */}
+          {registerRole ? <RegisterForm role={registerRole}
+            onBack={() => setRegisterRole(null)}
+            onCreated={account => {
+              setRole(account.role)
+              setEmail(account.email)
+              setPassword('')
+              setError('')
+              setNotice('Account created successfully. You can now log in.')
+              setRegisterRole(null)
+            }} /> : <>
           <header className="login-heading">
             <h1 id="login-title">Welcome to GeoAttend</h1>
             <p>Choose your role to continue</p>
           </header>
 
+          {notice && <p className="registration-success" role="status">{notice}</p>}
           <form onSubmit={handleSubmit}>
             <div className="role-group" role="group" aria-label="Choose your role">
               {[['teacher', GraduationCap, 'Teacher'], ['student', UserRound, 'Student']].map(([value, Icon, label]) => (
@@ -93,7 +108,16 @@ export default function Login({ onLogin }) {
               {loading ? 'Logging in…' : 'Login'}
             </button>
           </form>
+          <div className="registration-options">
+            <button type="button" disabled={loading} onClick={() => { setNotice(''); setError(''); setRegisterRole('teacher') }}>
+              Create Teacher Account
+            </button>
+            <button type="button" disabled={loading} onClick={() => { setNotice(''); setError(''); setRegisterRole('student') }}>
+              Create Student Account
+            </button>
+          </div>
           <p className="auth-footer">A Smart Attendance Management System</p>
+          </>}
         </div>
       </section>
     </main>

@@ -1,0 +1,63 @@
+.registration-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.registration-options button,
+.register-back {
+  background: white;
+  color: var(--blue, #0767b4);
+  border: 1px solid #b5d3ed;
+  border-radius: 12px;
+  padding: 12px 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.registration-options button:hover,
+.register-back:hover {
+  background: #eff7ff;
+}
+
+.registration-success {
+  color: #166534;
+  background: #eaf8ee;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+
+.register-form .login-heading {
+  margin: 16px 0 22px;
+}
+
+.register-form .input-box {
+  min-height: 54px;
+  margin-bottom: 12px;
+}
+
+.register-form .input-box input {
+  font-size: 16px;
+}
+
+.register-form .primary-button {
+  min-height: 56px;
+  font-size: 20px;
+}
+
+.register-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 440px) {
+  .registration-options {
+    grid-template-columns: 1fr;
+  }
+}

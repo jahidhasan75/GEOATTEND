@@ -3,13 +3,15 @@ import { ArrowLeft, CalendarDays, CheckCircle2, Clock, Info, Laptop, Percent, Sc
 import classroomArt from '../assets/scan-illustration.png'
 import { formatSessionDate } from './MySessions.jsx'
 import './StudentSessionDetails.css'
+import SessionCountdown, { useSessionCountdown } from '../components/SessionCountdown.jsx'
 
 export default function StudentSessionDetails({session,history,historyReady,loading,basePath}) {
+  const { expired } = useSessionCountdown(session)
   const backPath=`${basePath}/sessions`
-  if(!session) return <>
+  if(!session || expired) return <>
     <Link className="dash-link student-details-back" to={backPath}><ArrowLeft size={21}/> Back to Active Sessions</Link>
     <h1 className="dash-page-heading">Session Details</h1>
-    <section className="dash-card dash-empty"><p>{loading?'Loading session…':'This active session is no longer available.'}</p><Link className="dash-button blue" to={backPath}>Go Back</Link></section>
+    <section className="dash-card dash-empty"><p>{loading && !expired?'Loading session…':'This active session is closed or expired.'}</p><Link className="dash-button blue" to={backPath}>Go Back</Link></section>
   </>
   const {date,time}=formatSessionDate(session.startedAt)
   const marked=history.some(record=>String(record.sessionId)===String(session.id))
@@ -29,6 +31,7 @@ export default function StudentSessionDetails({session,history,historyReady,load
           <div><CalendarDays size={25}/><span>{date}</span></div>
           <div><Clock size={25}/><span>Started At {time}</span></div>
         </div>
+        <SessionCountdown session={session}/>
         <div className={`details-attendance-status ${statusClass}`}>
           <span className="details-status-icon">{marked?<CheckCircle2 size={30}/>:historyReady?<Percent size={30}/>:<Info size={30}/>}</span>
           <div><span>Attendance Status</span><strong>{status}</strong></div>

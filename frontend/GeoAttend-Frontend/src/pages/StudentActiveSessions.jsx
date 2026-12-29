@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, CalendarDays, CalendarClock, Info } from 'lucide-react'
 import { formatSessionDate } from './MySessions.jsx'
 import './StudentActiveSessions.css'
+import SessionCountdown from '../components/SessionCountdown.jsx'
 
 const colors=['blue','green','orange']
 export default function StudentActiveSessions({sessions,basePath,loading,errors,retry,configured}) {
@@ -25,6 +26,7 @@ export default function StudentActiveSessions({sessions,basePath,loading,errors,
             <div className="session-start-line"><CalendarClock size={24}/><strong>{time}</strong><span className="dash-status">Active</span></div>
             <div className="session-date-line"><CalendarDays size={22}/><span>{date}</span></div>
           </div>
+          <SessionCountdown session={item}/>
           <Link className="dash-button blue full student-open-session" to={`${basePath}/sessions/${encodeURIComponent(item.id)}`}>Open Session <ArrowRight size={23}/></Link>
         </article>
       })}

@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { House, CalendarDays, UsersRound, LogOut, Menu, ChevronDown, X, Zap, Clock } from 'lucide-react'
 import campus from '../assets/campus.webp'
 import './DashboardLayout.css'
+import { UserRound } from 'lucide-react'
 
 export default function DashboardLayout({ role, name, basePath, onLogout, preview, activeNav, children }) {
   const navigate = useNavigate()
@@ -11,6 +12,9 @@ export default function DashboardLayout({ role, name, basePath, onLogout, previe
   const links = role === 'teacher'
     ? [['Overview', House, 'dashboard'], ['My Sessions', CalendarDays, 'sessions'], ['Attendance', UsersRound, 'attendance']]
     : [['Overview', House, 'dashboard'], ['Active Sessions', Zap, 'sessions'], ['My Attendance', Clock, 'attendance']]
+
+  // GEOATTEND_PROFILE_V1
+  if (!preview) links.push(['Profile', UserRound, 'profile'])
 
   function logout() {
     onLogout?.()
@@ -49,7 +53,7 @@ export default function DashboardLayout({ role, name, basePath, onLogout, previe
                 <span className="profile-avatar" aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
                 <span className="profile-label"><strong>{name}</strong><span>{role === 'teacher' ? 'Teacher' : 'Student'} <ChevronDown size={15} /></span></span>
               </button>
-              {profileOpen && <div className="profile-menu"><button onClick={logout}><LogOut size={17} /> Logout</button></div>}
+              {profileOpen && <div className="profile-menu">{!preview && <button onClick={() => { setProfileOpen(false); navigate(basePath + "/profile") }}><UserRound size={17}/> My Profile</button>}<button onClick={logout}><LogOut size={17} /> Logout</button></div>}
             </div>
           </div>
         </header>
