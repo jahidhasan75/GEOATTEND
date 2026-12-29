@@ -1,24 +1,34 @@
-
 const db = require("../config/db");
+const { stillOpen, effectiveStatus } = require("./sessionModel");
 
 async function markAttendance(sessionId, studentId) {
-    const [result] = await db.execute(
-        `INSERT INTO attendance
-            (session_id, student_id)
-         SELECT id, ?
-         FROM sessions
-         WHERE id = ?
-           AND status = 'active'`,
-        [studentId, sessionId]
-    );
-
-    if (result.affectedRows === 0) {
-        const error = new Error("Session is closed");
-        error.code = "SESSION_CLOSED";
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+        // Serialize attendance with manual or automatic closure.
+        await connection.execute(
+            "SELECT id FROM sessions WHERE id = ? FOR UPDATE",
+            [sessionId]
+        );
+        const [result] = await connection.execute(
+            `INSERT INTO attendance (session_id, student_id)
+             SELECT id, ? FROM sessions
+             WHERE id = ? AND ${stillOpen()}`,
+            [studentId, sessionId]
+        );
+        if (result.affectedRows === 0) {
+            const error = new Error("Session is closed or expired");
+            error.code = "SESSION_CLOSED";
+            throw error;
+        }
+        await connection.commit();
+        return result.insertId;
+    } catch (error) {
+        await connection.rollback();
         throw error;
+    } finally {
+        connection.release();
     }
-
-    return result.insertId;
 }
 
 async function listStudentAttendance(studentId) {
@@ -30,7 +40,7 @@ async function listStudentAttendance(studentId) {
             a.marked_at,
             s.session_name,
             s.started_at,
-            s.status,
+            ${effectiveStatus("s.")} AS status,
             u.name AS teacher_name
         FROM attendance AS a
         INNER JOIN sessions AS s
@@ -54,7 +64,7 @@ async function findSessionOwnedByTeacher(
             id,
             teacher_id,
             session_name,
-            status,
+            ${effectiveStatus()} AS status,
             started_at
         FROM sessions
         WHERE id = ?

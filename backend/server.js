@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const app = require("./src/app");
 const db = require("./src/config/db");
+const { expireSessions } = require("./src/models/sessionModel");
 
 const PORT = process.env.PORT || 5000;
 
@@ -21,6 +22,22 @@ const startServer = async () => {
         await db.query(
             "SELECT id, name, email, password_hash, role FROM users LIMIT 0"
         );
+
+        // Catch up on sessions that expired while the server was offline.
+        await expireSessions();
+
+        let expiring = false;
+        setInterval(async () => {
+            if (expiring) return;
+            expiring = true;
+            try {
+                await expireSessions();
+            } catch (error) {
+                console.error("Session expiry check failed:", error.message);
+            } finally {
+                expiring = false;
+            }
+        }, 5000).unref();
 
         console.log("================================");
         console.log("MySQL Database Connected Successfully");

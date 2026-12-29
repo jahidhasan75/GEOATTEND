@@ -42,6 +42,12 @@ app.get("/api/health", (req, res) => {
 });
 
 // Authentication APIs
+// GEOATTEND_REGISTER_V1
+app.use("/api/auth/register", require("./routes/registerRoutes"));
+
+// GEOATTEND_PROFILE_V1
+app.use("/api/profile", require("./routes/profileRoutes"));
+
 app.use(
     "/api/auth",
     (req, res, next) => {

@@ -1,24 +1,13 @@
-
 const sessionModel = require("../models/sessionModel");
 const attendanceModel = require("../models/attendanceModel");
 
-const {
-    isValidLocation,
-    calculateDistance
-} = require("../utils/geofence");
-
+// Mark attendance using QR code
 async function mark(req, res, next) {
     try {
         const token =
             typeof req.body.token === "string"
                 ? req.body.token.trim()
                 : "";
-
-        const {
-            latitude,
-            longitude,
-            accuracy
-        } = req.body;
 
         if (!/^[a-f0-9]{64}$/i.test(token)) {
             return res.status(400).json({
@@ -36,74 +25,6 @@ async function mark(req, res, next) {
             return res.status(404).json({
                 success: false,
                 message: "QR is invalid or the session is closed"
-            });
-        }
-
-        if (!isValidLocation(latitude, longitude)) {
-            return res.status(400).json({
-                success: false,
-                message: "Valid student GPS location is required"
-            });
-        }
-
-        if (
-            !Number.isFinite(accuracy) ||
-            accuracy < 0 ||
-            accuracy > 50
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: "GPS accuracy is too low. Please try again."
-            });
-        }
-
-        if (
-            session.latitude == null ||
-            session.longitude == null
-        ) {
-            return res.status(409).json({
-                success: false,
-                message: "Teacher GPS location is unavailable"
-            });
-        }
-
-        const teacherLatitude =
-            Number(session.latitude);
-
-        const teacherLongitude =
-            Number(session.longitude);
-
-        const radius =
-            Number(session.radius_meters);
-
-        if (
-            !isValidLocation(
-                teacherLatitude,
-                teacherLongitude
-            ) ||
-            !Number.isFinite(radius) ||
-            radius <= 0
-        ) {
-            return res.status(409).json({
-                success: false,
-                message: "Invalid session geofence"
-            });
-        }
-
-        const distance = calculateDistance(
-            teacherLatitude,
-            teacherLongitude,
-            latitude,
-            longitude
-        );
-
-        if (distance > radius) {
-            return res.status(403).json({
-                success: false,
-                code: "OUTSIDE_GEOFENCE",
-                message: `You are outside the allowed attendance area. Distance: ${Math.round(distance)} meters. Allowed: ${radius} meters.`,
-                distance_meters: Math.round(distance),
-                allowed_radius: radius
             });
         }
 
@@ -141,8 +62,7 @@ async function mark(req, res, next) {
             message: "Attendance marked successfully",
             attendance: {
                 session_id: session.id,
-                session_name: session.session_name,
-                distance_meters: Math.round(distance)
+                session_name: session.session_name
             }
         });
 
@@ -151,6 +71,7 @@ async function mark(req, res, next) {
     }
 }
 
+// Get student's attendance history
 async function myHistory(req, res, next) {
     try {
         const attendance =
@@ -168,6 +89,7 @@ async function myHistory(req, res, next) {
     }
 }
 
+// Get attendance list for a teacher's session
 async function sessionList(req, res, next) {
     try {
         const sessionId =
